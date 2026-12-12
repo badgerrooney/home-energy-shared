@@ -137,3 +137,25 @@ port = 5003                 # the sign-in site listens on 127.0.0.1:port (one po
 [report]
 url         = ""            # where the report is served (used in emails), e.g. https://energy.example.com/
 publish_dir = ""            # optional: also copy the report here; "" = the site serves output/report.html
+
+[hub]                       # the "today" page for a Google Nest Hub, run on a Raspberry Pi at home (deploy/pi/SETUP.md)
+source         = "givenergy-local"  # live readings straight from the inverter on your network (no cloud calls)
+inverter_host  = ""         # the inverter dongle's address on your network, e.g. "192.168.1.50";
+                            # two inverters: "192.168.1.50, 192.168.1.51" (the one with the meter clamp first)
+inverter_port  = 8899
+inverter_device = 0x32      # Modbus device address: 0x32 for inverters; an All-in-One answers on 0x11
+# Several devices, each with its own job (instead of inverter_host), e.g. an All-in-One plus a
+# solar inverter:  [[hub.devices]]  host = "192.168.1.50"  device = 0x11  roles = ["grid", "battery"]
+#                  [[hub.devices]]  host = "192.168.1.51"  roles = ["solar"]
+# `python -m home_energy.hub probe <address> [device]` shows what one device reports.
+timeout_s      = 10
+poll_seconds   = 60         # how often the inverter is read
+listen         = "0.0.0.0"  # the page is served on your home network only (the Pi isn't reachable from outside)
+port           = 8080       # http://<pi address>:8080/
+title          = "Today"
+axle_poll_minutes = 15      # with [vpp] provider = "axle" and AXLE_TOKEN in .env: show a banner for events
+cast_device    = ""         # the Hub's name as in the Google Home app (or its IP address)
+cast_url       = ""         # "" = this Pi's own page
+quiet_start    = "22:30"    # no casting in these hours (and the page is taken off the Hub); "" = never quiet
+quiet_end      = "07:00"
+recast_after_idle_s = 120   # how long the Hub must sit idle before the page is put back

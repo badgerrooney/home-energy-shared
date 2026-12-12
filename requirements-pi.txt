@@ -1,0 +1,6 @@
+# The Raspberry Pi "today" page (deploy/pi/SETUP.md): the analysis packages it needs, plus catt.
+requests>=2.31,<3
+pandas>=2.2,<3
+numpy>=2.0,<3
+tomli>=2.0; python_version < "3.11"
+catt>=0.12,<1

@@ -1,0 +1,21 @@
+[Unit]
+Description=home-energy: read the inverter and serve the "today" page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=homeenergy
+Group=homeenergy
+WorkingDirectory=/opt/home-energy
+Environment=PYTHONWARNINGS=ignore HOME_ENERGY_DIR=/var/lib/home-energy/home HOME=/var/lib/home-energy/home
+ExecStart=/opt/home-energy/.venv/bin/python -m home_energy.hub serve
+Restart=always
+RestartSec=20
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/home-energy/home
+
+[Install]
+WantedBy=multi-user.target

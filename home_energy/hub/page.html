@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0f14;color:#e8edf2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;padding:2.2vh 2.4vw;gap:2vh}
+header{display:flex;align-items:baseline;justify-content:space-between;font-size:3.6vh;color:#9aa7b4}
+header b{color:#e8edf2;font-weight:600}
+#dot{display:inline-block;width:1.6vh;height:1.6vh;border-radius:50%;background:#3ddc84;margin-left:1vw;vertical-align:middle}
+#dot.bad{background:#ff6b6b}
+#banner{display:none;border-radius:1.4vh;padding:1.4vh 2vw;font-size:3.6vh;font-weight:600;background:#3a2a00;color:#ffd166;border:.3vh solid #ffd166}
+#banner.now{background:#ffd166;color:#1a1300}
+#err{display:none;font-size:2.8vh;color:#ff6b6b}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1.25fr 1fr;gap:1.8vh 1.6vw;min-height:0}
+.tile{background:#141b23;border-radius:1.8vh;padding:1.8vh 1.6vw;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.lab{font-size:2.9vh;color:#9aa7b4;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:11vh;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:4.6vh;font-weight:500;color:#9aa7b4;margin-left:.4vw}
+.sub{font-size:3.1vh;color:#c3ccd5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid{font-size:6.4vh;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid small{font-size:3.4vh;font-weight:500;color:#9aa7b4;margin-left:.3vw}
+.solar .big{color:#ffd166}.bat .big{color:#7cc4ff}.imp{color:#ff9f6b}.exp{color:#3ddc84}
+.bar{height:1.6vh;border-radius:.8vh;background:#24303c;overflow:hidden}
+.bar i{display:block;height:100%;background:#7cc4ff;width:0}
+.rows{display:grid;grid-template-columns:auto auto;gap:.4vh 1vw;font-size:3.3vh;font-variant-numeric:tabular-nums}
+.rows span:nth-child(even){text-align:right;font-weight:600}
+.wide{grid-column:span 2}
+.rows.sm{font-size:2.8vh}
+.sub{font-size:2.8vh}
+</style></head>
+<body>
+<header><div><b id="title">Today</b> <span id="date"></span></div><div><span id="time"></span><span id="dot"></span></div></header>
+<div id="banner"></div>
+<div id="err"></div>
+<div class="grid">
+  <div class="tile solar"><div class="lab">Solar now</div><div class="big" id="solar">–</div><div class="sub" id="solarDay"></div></div>
+  <div class="tile bat"><div class="lab">Battery</div><div class="big" id="soc">–</div><div><div class="bar"><i id="socBar"></i></div><div class="sub" id="batNow" style="margin-top:.8vh"></div></div></div>
+  <div class="tile"><div class="lab" id="gridLab">Grid</div><div class="big" id="grid">–</div><div class="sub" id="gridSub"></div></div>
+  <div class="tile"><div class="lab">Home using</div><div class="big" id="load">–</div><div class="sub" id="loadSub"></div></div>
+  <div class="tile wide"><div class="lab">Today so far</div>
+    <div class="rows">
+      <span>Solar</span><span style="color:#ffd166" id="pvDay">–</span>
+      <span>Imported</span><span class="imp" id="impDay">–</span>
+      <span>Exported</span><span class="exp" id="expDay">–</span>
+      <span>Battery in / out</span><span id="batDay">–</span>
+    </div></div>
+  <div class="tile"><div class="lab" id="costLab">Cost today</div><div class="mid" id="net">–</div>
+    <div class="rows sm"><span>Import</span><span class="imp" id="costImp">–</span><span>Export</span><span class="exp" id="costExp">–</span></div></div>
+  <div class="tile"><div class="lab" id="rateLab">Rate now</div>
+    <div class="rows"><span>Buy</span><span class="imp" id="rateImp">–</span><span>Sell</span><span class="exp" id="rateExp">–</span></div>
+    <div class="sub" id="rateSub"></div></div>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function kw(w){w=Math.abs(w||0);return w<1000?[Math.round(w),"W"]:[(w/1000).toFixed(w<10000?2:1),"kW"]}
+function big(id,w){var k=kw(w);$(id).innerHTML=k[0]+"<small>"+k[1]+"</small>"}
+function kwh(v){return v==null?"–":v.toFixed(1)+" kWh"}
+function gbp(v){return (v<0?"−£":"£")+Math.abs(v).toFixed(2)}
+function show(d){
+  $("title").textContent=d.title||"Today";$("date").textContent=d.date||"";$("time").textContent=d.time||"";
+  $("dot").className=d.ok?"":"bad";
+  var e=$("err");
+  if(!d.ok){e.style.display="block";e.textContent="No new reading"+(d.stale_min?" for "+d.stale_min+" min":"")+": "+(d.error||"")}else e.style.display="none";
+  var b=$("banner"),a=d.axle;
+  if(a){b.style.display="block";b.className=a.now?"now":"";
+    b.textContent=(a.now?"Axle "+a.direction+" event NOW, until "+a.end:"Axle "+a.direction+" event "+a.when+" "+a.start+"–"+a.end)}
+  else b.style.display="none";
+  var r=d.reading;if(!r)return;
+  big("solar",r.solar_w);$("solarDay").textContent=kwh(r.solar_today_kwh)+" today";
+  $("soc").innerHTML=Math.round(r.soc_pct)+"<small>%</small>";$("socBar").style.width=Math.max(0,Math.min(100,r.soc_pct))+"%";
+  var bw=r.battery_w,bk=kw(bw);
+  $("batNow").textContent=Math.abs(bw)<30?"Idle":(bw<0?"Charging ":"Discharging ")+bk[0]+" "+bk[1];
+  var g=r.grid_w;big("grid",g);
+  $("gridLab").textContent=Math.abs(g)<30?"Grid":(g<0?"Importing":"Exporting");
+  $("grid").className="big "+(Math.abs(g)<30?"":(g<0?"imp":"exp"));
+  $("gridSub").textContent=d.rate?(g<0?"at "+d.rate.import_p.toFixed(2)+"p/kWh":"at "+d.rate.export_p.toFixed(2)+"p/kWh"):"";
+  big("load",r.load_w);
+  $("loadSub").textContent=r.solar_w>r.load_w?"Covered by solar":(bw>30?"From the battery":(g<-30?"From the grid":""));
+  $("pvDay").textContent=kwh(r.solar_today_kwh);$("impDay").textContent=kwh(r.import_today_kwh);$("expDay").textContent=kwh(r.export_today_kwh);
+  $("batDay").textContent=(r.battery_charge_today_kwh==null?"–":r.battery_charge_today_kwh.toFixed(1))+" / "+kwh(r.battery_discharge_today_kwh);
+  var c=d.cost;
+  if(c){$("net").textContent=gbp(c.net_gbp);$("net").className="mid "+(c.net_gbp<0?"exp":"");
+    $("costImp").textContent=gbp(c.import_cost_gbp);$("costExp").textContent=gbp(c.export_earned_gbp);
+    $("costLab").textContent=c.since?"Cost since "+c.since:"Cost today"}
+  var t=d.rate;
+  if(t){$("rateImp").textContent=t.import_p.toFixed(1)+"p";$("rateExp").textContent=t.export_p.toFixed(1)+"p";
+    $("rateLab").textContent=t.offpeak?"Rate now · cheap":"Rate now";
+    $("rateSub").textContent=t.next?"From "+t.next.at+": "+t.next.import_p.toFixed(1)+"p / "+t.next.export_p.toFixed(1)+"p":""}
+}
+function tick(){var x=new XMLHttpRequest();x.open("GET","data.json?"+Date.now());x.timeout=15000;
+  x.onload=function(){try{show(JSON.parse(x.responseText))}catch(e){}};
+  x.onerror=x.ontimeout=function(){$("dot").className="bad"};x.send()}
+tick();setInterval(tick,30000);
+setTimeout(function(){location.reload()},6*3600*1000);
+</script>
+</body></html>

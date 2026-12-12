@@ -1,0 +1,18 @@
+[Unit]
+Description=home-energy: keep the "today" page on the Nest Hub
+After=network-online.target home-energy-hub.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=homeenergy
+Group=homeenergy
+WorkingDirectory=/opt/home-energy
+Environment=PYTHONWARNINGS=ignore HOME_ENERGY_DIR=/var/lib/home-energy/home HOME=/var/lib/home-energy/home
+ExecStart=/opt/home-energy/.venv/bin/python -m home_energy.hub cast
+TimeoutStartSec=90
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/home-energy/home

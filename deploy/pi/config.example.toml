@@ -1,0 +1,21 @@
+# The Pi's settings: only what differs from config.default.toml. Edit the two marked lines.
+
+[hub]
+inverter_host = ""          # <- your inverter dongle's address, e.g. "192.168.1.50"
+cast_device   = ""          # <- your Hub's name as in the Google Home app, e.g. "Kitchen display"
+# quiet_start = "22:30"
+# quiet_end   = "07:00"
+
+# Your tariff (the same as on your analysis computer; rates are in p/kWh inc VAT).
+# Copy [tariff] / [tariff.fallback] and [battery] capacity_kwh from your own config.toml, e.g.
+# [tariff]
+# offpeak_start = "23:30"
+# offpeak_end   = "05:30"
+# [tariff.fallback]
+# import_peak    = 30.0
+# import_offpeak = 7.0
+# export_day     = 10.0
+
+# For the Axle event banner: also set this and put AXLE_TOKEN in .env
+# [vpp]
+# provider = "axle"

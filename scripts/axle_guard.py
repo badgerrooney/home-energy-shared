@@ -28,13 +28,13 @@ import requests  # noqa: E402
 from home_energy import notify as mail  # noqa: E402
 from home_energy.config import load_config, load_secrets  # noqa: E402
 from home_energy.http import FetchError  # noqa: E402
+from home_energy.axle import AXLE_URL, next_event as axle_next_event  # noqa: E402,F401
 
 from home_energy.config import DATA, OUTPUT  # noqa: E402  (the instance folder)
 
 STATE = DATA / "axle_guard_state.json"
 OFF = DATA / "axle_guard.off"
 LOG = OUTPUT / "axle_guard.log"
-AXLE_URL = "https://api.axle.energy/vpp/home-assistant/event"
 
 
 def now_local(tz: str) -> datetime:
@@ -80,22 +80,6 @@ def save_state(st: dict) -> None:
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(st, indent=1, default=str))
     tmp.replace(STATE)
-
-
-def axle_next_event(token: str, tz: str) -> dict | None:
-    """The next announced Axle event, times in local time, or None."""
-    r = requests.get(AXLE_URL, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"}, timeout=30)
-    if r.status_code in (401, 403):
-        raise PermissionError(f"Axle rejected the token (HTTP {r.status_code})")
-    if r.status_code == 204 or not r.content:
-        return None
-    r.raise_for_status()
-    j = r.json() or {}
-    if not j.get("start_time"):
-        return None
-    to_local = lambda s: pd.Timestamp(s).tz_convert(tz).to_pydatetime() if pd.Timestamp(s).tzinfo else pd.Timestamp(s).tz_localize(tz).to_pydatetime()
-    return {"start": to_local(j["start_time"]), "end": to_local(j["end_time"]),
-            "direction": (j.get("import_export") or "").lower(), "updated": j.get("updated_at")}
 
 
 class Switch:

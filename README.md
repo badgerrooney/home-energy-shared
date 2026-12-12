@@ -8,6 +8,7 @@ Three parts:
 | **Battery & tariff analysis** | Rebuilds the last 12 months half-hour by half-hour from your Octopus meter and your battery's data, replays the battery under different settings, and says what to change and what it is worth | on demand / monthly |
 | **Roof turbine model** | Estimates what a small roof turbine would have earned against your real import/export, battery and tariffs | on demand |
 | **VPP event guard** | On days with an evening Axle VPP export event, switches off the battery's forced export so it goes into the event full, then switches it back on | every 30 minutes (Axle + a battery that supports it) |
+| **"Today" page for a Nest Hub** | A Raspberry Pi at home reads the inverter over your home network (no cloud calls, read-only), shows a one-screen page of today's power, totals, cost and rates, and casts it to a Google Nest Hub when it's idle | always on (GivEnergy; see `deploy/pi/SETUP.md`) |
 
 Everything ends up in one self-contained HTML report (two tabs), a monthly check, and optionally a
 monthly email and a password-protected report site.
@@ -66,6 +67,7 @@ Python 3.11+ (3.9/3.10 work with `pip install tomli`).
 ```
 
 Running it for several households on one server: `deploy/SETUP.md`.
+The Nest Hub "today" page on a Raspberry Pi: `deploy/pi/SETUP.md`.
 
 ## Layout
 
@@ -81,8 +83,10 @@ home_energy/          the package
   model.py, pipeline.py     roof turbine model
   report.py, mail_html.py   the HTML report and monthly email
   web/                the sign-in site for the report
+  axle.py             Axle VPP: the next announced event
+  hub/                the Nest Hub "today" page: local GivEnergy reads, page server, caster
 scripts/              axle_guard.py, monthly_check.py, monthly_run.sh
-deploy/               server install, per-household systemd units, nginx template
+deploy/               server install, per-household systemd units, nginx template; pi/ for the Hub page
 tests/
 ```
 
