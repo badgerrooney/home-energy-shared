@@ -18,7 +18,7 @@ Set `[inverter] provider` in your `config.toml`:
 
 | Provider | Data | Forced-export control (for the guard) |
 |---|---|---|
-| `givenergy` | GivEnergy cloud API: half-hourly energy flows and battery readings, back to installation | yes (a configurable inverter setting) |
+| `givenergy` | GivEnergy cloud API (needs GivEnergy Premium, bought directly or included with Axle VPP): half-hourly energy flows and battery readings, back to installation | yes (a configurable inverter setting) |
 | `ecoflow` | EcoFlow Open API (PowerOcean, STREAM): current readings only, so a logger records them every 5 minutes; history starts when you start logging | no (the Open API has none for these) |
 | `csv` | Any brand: half-hourly (or finer) CSV exports in `data/inverter/` | no |
 
@@ -88,9 +88,11 @@ tests/
 
 ## Things worth knowing before changing the data code
 
-- **GivEnergy allows 48 API calls a day** per account (resets at midnight UK time). Every call is
-  logged in `cache/givenergy/_calls.json`; fetching stops on 401/403, 429, two failures in a row, or
-  the budget in `[givenergy]`. Prefer `--no-fetch` while developing.
+- **The GivEnergy API needs GivEnergy Premium**, either paid for directly or included with an Axle
+  VPP subscription. **Premium through Axle is limited to 48 API calls a day** (resets at midnight UK
+  time); Premium bought directly doesn't have that limit, so raise `[givenergy] daily_call_limit`.
+  Every call is logged in `cache/givenergy/_calls.json`; fetching stops on 401/403, 429, two failures
+  in a row, or the budget in `[givenergy]`. Prefer `--no-fetch` while developing.
 - **GivEnergy energy flows** return at most 1000 half-hours per request (HTTP 422 otherwise) and
   `end_time` is exclusive, so they are fetched in half-months.
 - **Some inverters' home-load figure leaves out an EV charger.** Load is taken from the meter

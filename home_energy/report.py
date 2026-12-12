@@ -669,7 +669,7 @@ function renderTop() {
   const done = C.soc_days >= C.soc_need && C.solar_days >= C.days;
   $("status").innerHTML = done
     ? `<div class="status"><span class="ic" style="background:${cv("--good")}">✓</span><div><b>All data in.</b> Battery charge known for every day that needs it; solar for all ${C.days} days.</div></div>`
-    : `<div class="status"><span class="ic" style="background:${cv("--warning")}">!</span><div><b>Battery data still arriving.</b> Battery charge is known for ${C.soc_days} of ${C.soc_need} days that need it, and solar for ${C.solar_days} of ${C.days} days. ${INV} allows 48 calls a day, so the nightly run fills in the rest. Until then, days without battery data are treated as a full battery: the realistic and upper-bound figures will rise; the base case will not change.</div></div>`;
+    : `<div class="status"><span class="ic" style="background:${cv("--warning")}">!</span><div><b>Battery data still arriving.</b> Battery charge is known for ${C.soc_days} of ${C.soc_need} days that need it, and solar for ${C.solar_days} of ${C.days} days. ${INV} limits API calls per day, so later runs fill in the rest. Until then, days without battery data are treated as a full battery: the realistic and upper-bound figures will rise; the base case will not change.</div></div>`;
   $("winterLbl").textContent = `Realistic turbine value, winter ${fmtDate(M.start)} – ${fmtDate(M.end)}`;
   const real = D.cases[1];
   $("heroVal").textContent = gbp(real.winter);

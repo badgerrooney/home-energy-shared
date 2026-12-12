@@ -39,7 +39,7 @@ On the server, as root:
    battery size and limits, tariff overrides; every setting is in `config.default.toml`).
    Give each household its own `[web] port`.
 2. Check it: `cd /opt/home-energy && sudo -u homeenergy HOME_ENERGY_DIR=/var/lib/home-energy/NAME .venv/bin/python -m home_energy probe`
-3. First full run (GivEnergy history can take a few days at 48 calls/day; rerun daily until done):
+3. First full run (GivEnergy Premium via Axle allows 48 calls/day, so history can take a few days; rerun daily until done):
    `sudo -u homeenergy HOME_ENERGY_DIR=/var/lib/home-energy/NAME .venv/bin/python -m home_energy run`
 4. Timers:
    - everyone: `systemctl enable --now home-energy-monthly@NAME.timer`

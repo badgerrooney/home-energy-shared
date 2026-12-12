@@ -1,6 +1,6 @@
 #!/bin/bash
 # Monthly data refresh (run by the scheduler, 01:00 on the 2nd): fetch last month's GivEnergy energy flows
-# (about 3 calls, within the 48/day allowance), Octopus and weather data, and rebuild everything,
+# (about 3 calls, within even the 48/day Premium-via-Axle allowance), Octopus and weather data, and rebuild everything,
 # including <instance>/output/report.html and monthly_check.md. Never changes inverter settings.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"                 # the code

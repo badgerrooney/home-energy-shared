@@ -105,7 +105,8 @@ soc_inverter   = 1          # inverters numbered by their order in GIVENERGY_SER
 solar_inverter = 1
 fetch_solar    = true
 fetch_datapoints = false    # per-day readings (1 call/day); energy flows (1 call/half-month) are usually enough
-daily_call_limit  = 48      # your GivEnergy API allowance per day (resets midnight UK time)
+daily_call_limit  = 48      # API calls per day (resets midnight UK time): Premium via Axle VPP is capped at 48;
+                            # Premium bought directly isn't, so raise this (e.g. 1000) to fetch history faster
 reserve_calls     = 2       # left unused as a safety margin
 min_interval_s    = 6.0     # pause between calls
 page_size         = 1000

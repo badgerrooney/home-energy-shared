@@ -7,7 +7,7 @@ then switch it back on after the event. Touches that one setting only, and only 
 
 Safeguards: dry-run until config says otherwise; the original value is saved before any change
 and restored; every write is read back; a hard cap on GivEnergy calls per day (on top of the shared
-48/day ledger); `touch data/axle_guard.off` stops it; everything is logged to output/axle_guard.log
+GivEnergy daily ledger); `touch data/axle_guard.off` stops it; everything is logged to output/axle_guard.log
 and shown as a macOS notification.
 """
 from __future__ import annotations
