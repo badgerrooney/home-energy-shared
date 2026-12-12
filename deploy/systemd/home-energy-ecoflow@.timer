@@ -1,0 +1,9 @@
+[Unit]
+Description=home-energy (%i): EcoFlow readings every 5 minutes
+
+[Timer]
+OnCalendar=*:00/5
+Persistent=false
+
+[Install]
+WantedBy=timers.target

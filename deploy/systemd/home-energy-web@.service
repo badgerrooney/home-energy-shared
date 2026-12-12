@@ -1,0 +1,20 @@
+[Unit]
+Description=home-energy (%i): report sign-in site (127.0.0.1, port from [web] in config.toml)
+After=network.target
+
+[Service]
+User=homeenergy
+Group=homeenergy
+WorkingDirectory=/opt/home-energy
+Environment=PYTHONWARNINGS=ignore HOME_ENERGY_DIR=/var/lib/home-energy/%i
+ExecStart=/opt/home-energy/.venv/bin/python -m home_energy.web serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadOnlyPaths=/opt/home-energy /var/lib/home-energy/%i
+
+[Install]
+WantedBy=multi-user.target

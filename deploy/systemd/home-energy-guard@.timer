@@ -1,0 +1,10 @@
+[Unit]
+Description=home-energy (%i): VPP event guard every 30 minutes
+
+[Timer]
+OnCalendar=*:00/30
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

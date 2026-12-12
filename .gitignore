@@ -1,0 +1,15 @@
+.env
+secrets.env
+cache/
+output/
+__pycache__/
+.venv/
+data/
+.DS_Store
+*.tmp
+.idea/
+.vscode/
+
+# each household's settings, secrets and data (see README)
+instance/
+.claude/

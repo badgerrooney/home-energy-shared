@@ -1,0 +1,18 @@
+[Unit]
+Description=home-energy (%i): record one EcoFlow reading
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=homeenergy
+Group=homeenergy
+WorkingDirectory=/opt/home-energy
+Environment=PYTHONWARNINGS=ignore HOME_ENERGY_DIR=/var/lib/home-energy/%i
+ExecStart=/opt/home-energy/.venv/bin/python -m home_energy.inverters.ecoflow log
+TimeoutStartSec=60
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/home-energy/%i

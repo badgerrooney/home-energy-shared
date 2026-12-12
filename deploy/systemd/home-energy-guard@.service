@@ -1,0 +1,18 @@
+[Unit]
+Description=home-energy (%i): VPP event guard, one pass
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=homeenergy
+Group=homeenergy
+WorkingDirectory=/opt/home-energy
+Environment=PYTHONWARNINGS=ignore HOME_ENERGY_DIR=/var/lib/home-energy/%i
+ExecStart=/opt/home-energy/.venv/bin/python -I /opt/home-energy/scripts/axle_guard.py
+TimeoutStartSec=300
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/home-energy/%i

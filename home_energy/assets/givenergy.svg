@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e3ff42;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" width="64" height="64"></rect>
+  <path d="M32,48.95c0-4.42-12.53-16.95-16.95-16.95,4.42,0,16.95-12.53,16.95-16.95,0,4.42,12.53,16.95,16.95,16.95-4.42,0-16.95,12.53-16.95,16.95Z"></path>
+</svg>
