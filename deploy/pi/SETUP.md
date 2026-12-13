@@ -100,6 +100,10 @@ host  = "192.168.1.51"     # the solar inverter
 roles = ["solar"]
 ```
 
+Put these blocks **after** the `[hub]` section's own lines (`cast_device` and the rest), never
+above them: every line below a `[[hub.devices]]` heading belongs to that device until the next
+`[` heading, so a `cast_device` placed there is ignored and the page never casts.
+
 A Gateway answers with zeros here and isn't needed. Also copy your tariff settings (`[tariff]`, `[tariff.fallback]`, any `import_overrides`) and
 `[battery] capacity_kwh` from your own `config.toml`, so the costs and rates are yours.
 Save with **Ctrl-O**, **Enter**, then **Ctrl-X**.
